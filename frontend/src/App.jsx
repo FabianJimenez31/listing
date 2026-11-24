@@ -4,6 +4,7 @@ import { AuthProvider } from './contexts/AuthContext'
 import { SettingsProvider } from './contexts/SettingsContext'
 import Layout from './components/layout/Layout'
 import ScrollToTop from './components/layout/ScrollToTop'
+import RouteAnalytics from './components/layout/RouteAnalytics'
 import PanelLayout from './components/panel/PanelLayout'
 
 // Pages — public
@@ -16,6 +17,7 @@ import AgenciesPage from './pages/AgenciesPage'
 import AgencyDetailPage from './pages/AgencyDetailPage'
 import BlogPage from './pages/BlogPage'
 import MortgagePage from './pages/MortgagePage'
+import ThankYouPage from './pages/ThankYouPage'
 import PostPage from './pages/PostPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
@@ -67,6 +69,7 @@ export default function App() {
         <SettingsProvider>
         <BrowserRouter>
           <ScrollToTop />
+          <RouteAnalytics />
           <Routes>
             {/* Back-office — single sidebar shell for agents & admins.
                 Sections inside the sidebar are gated by permission. */}
@@ -108,6 +111,7 @@ export default function App() {
               <Route path="/inmobiliarias" element={<AgenciesPage />} />
               <Route path="/inmobiliarias/:slug" element={<AgencyDetailPage />} />
               <Route path="/credito-hipotecario" element={<MortgagePage />} />
+              <Route path="/gracias" element={<ThankYouPage />} />
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/blog/:slug" element={<PostPage />} />
               <Route path="/login" element={<LoginPage />} />

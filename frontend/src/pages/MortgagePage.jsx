@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { MORTGAGE_WHATSAPP_DISPLAY, MORTGAGE_WHATSAPP_LINK } from '../config/mortgage'
 import { IconCheck, IconWhatsapp } from '../components/ui/icons'
+import { thankYouLocation } from '../lib/thankYou'
 
 const EMPTY = {
   name: '', phone: '', email: '', city: '',
@@ -73,9 +75,9 @@ function buildMessage(form) {
 }
 
 export default function MortgagePage() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [form, setForm] = useState(EMPTY)
-  const [sentLink, setSentLink] = useState(null)
-  const [copied, setCopied] = useState(false)
 
   const upd = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
   const updMoney = (k) => (e) => setForm((f) => ({ ...f, [k]: onlyDigits(e.target.value) }))
@@ -84,22 +86,9 @@ export default function MortgagePage() {
     e.preventDefault()
     const message = buildMessage(form)
     const link = MORTGAGE_WHATSAPP_LINK(message)
-    // Llamada síncrona dentro del submit: así el navegador no la bloquea como popup.
     window.open(link, '_blank', 'noopener,noreferrer')
-    setSentLink({ link, message })
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    navigate(thankYouLocation(location.search), { replace: true, state: { whatsappLink: link } })
   }
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(sentLink.message)
-      setCopied(true)
-    } catch {
-      setCopied(false)
-    }
-  }
-
-  const restart = () => { setForm(EMPTY); setSentLink(null); setCopied(false) }
 
   const valueDigits = Number(onlyDigits(form.property_value) || 0)
   const downDigits = Number(onlyDigits(form.down_payment) || 0)
@@ -157,26 +146,7 @@ export default function MortgagePage() {
             </div>
           </div>
 
-          {sentLink ? (
-            <div className="mtg-form mtg-sent">
-              <div className="lead-ok"><IconCheck /> ¡Solicitud lista para enviar!</div>
-              <p className="mtg-hint" style={{ marginTop: 16 }}>
-                Se abrió WhatsApp con tus datos. <b>Solo falta presionar «Enviar»</b> en la conversación con
-                {' '}{MORTGAGE_WHATSAPP_DISPLAY}. Si no se abrió, usa el botón de abajo.
-              </p>
-              <div className="mtg-sent-actions">
-                <a className="btn btn-wa" href={sentLink.link} target="_blank" rel="noopener noreferrer">
-                  <IconWhatsapp /> Abrir WhatsApp
-                </a>
-                <button type="button" className="btn btn-outline" onClick={copy}>
-                  {copied ? 'Datos copiados' : 'Copiar mis datos'}
-                </button>
-                <button type="button" className="btn btn-outline" onClick={restart}>Nueva solicitud</button>
-              </div>
-              <pre className="mtg-preview">{sentLink.message}</pre>
-            </div>
-          ) : (
-            <form className="mtg-form" onSubmit={submit}>
+          <form className="mtg-form" onSubmit={submit}>
               <h2>Solicita tu estudio de crédito</h2>
               <p className="mtg-hint">Los campos con * son obligatorios. Al enviar, se abre WhatsApp con tus datos listos.</p>
 
@@ -251,7 +221,6 @@ export default function MortgagePage() {
                 <IconWhatsapp /> Enviar por WhatsApp
               </button>
             </form>
-          )}
         </div>
       </section>
     </>

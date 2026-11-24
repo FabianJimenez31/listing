@@ -180,24 +180,6 @@ async function f3_detail(page) {
     if (!nameInput) throw new Error('lead form name input not found');
   });
 
-  await check('F3', 'Envío de lead funciona', async () => {
-    await page.fill('input[placeholder="Nombre *"]', 'QA Tester');
-    await page.fill('input[type="email"]', `qa_lead_${Date.now()}@test.co`);
-    const phone = await page.$('input[placeholder="Teléfono / WhatsApp"]');
-    if (phone) await phone.fill('+573001234567');
-    const msg = await page.$('textarea');
-    if (msg) await msg.fill('Prueba automatizada con Playwright.');
-    const consent = await page.$('input[type="checkbox"]');
-    if (consent) await consent.check();
-    await page.click('button:has-text("Enviar")');
-    await page.waitForTimeout(2000);
-    const body = await page.textContent('body');
-    if (!body.match(/enviado|gracias|Listo|mensaje fue|éxito/i)) {
-      throw new Error('no success message after lead submit');
-    }
-    return 'lead enviado';
-  });
-
   await check('F3', 'Meta title en <head>', async () => {
     const title = await page.title();
     if (!title || title.length < 5) throw new Error(`title="${title}"`);
@@ -211,6 +193,24 @@ async function f3_detail(page) {
     );
     if (scripts === 0) throw new Error('no JSON-LD scripts');
     return `${scripts} script(s)`;
+  });
+
+  await check('F3', 'Envío de lead lleva a /gracias', async () => {
+    await page.fill('input[placeholder="Nombre *"]', 'QA Tester');
+    await page.fill('input[type="email"]', `qa_lead_${Date.now()}@test.co`);
+    const phone = await page.$('input[placeholder="Teléfono / WhatsApp"]');
+    if (phone) await phone.fill('+573001234567');
+    const msg = await page.$('textarea');
+    if (msg) await msg.fill('Prueba automatizada con Playwright.');
+    const consent = await page.$('input[type="checkbox"]');
+    if (consent) await consent.check();
+    await page.click('button:has-text("Enviar")');
+    await page.waitForURL(/\/gracias/, { timeout: 10000 });
+    const body = await page.textContent('body');
+    if (!body.match(/gracias/i)) {
+      throw new Error('no thank-you message after lead submit');
+    }
+    return 'lead enviado → /gracias';
   });
 }
 

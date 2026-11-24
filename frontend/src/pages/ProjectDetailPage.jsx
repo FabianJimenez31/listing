@@ -6,6 +6,7 @@ import Spinner from '../components/ui/Spinner'
 import { formatPrice } from '../lib/priceDisplay'
 import ImageCarousel from '../components/ui/ImageCarousel'
 import PropertyDescription from '../components/property/PropertyDescription'
+import WhatsappContactForm from '../components/contact/WhatsappContactForm'
 import { IconPin, IconShare } from '../components/ui/icons'
 import TourTab from '../components/tour/TourTab'
 import { getPublishedTour } from '../api/tours'
@@ -123,6 +124,15 @@ export default function ProjectDetailPage() {
               </button>
               {project.agency && <Link className="btn btn-outline" style={{ justifyContent: 'center' }} to={`/inmobiliarias/${project.agency.slug}`}>Ver inmobiliaria</Link>}
             </div>
+            {wa && (
+              <div className="pdp-inline-form">
+                <WhatsappContactForm
+                  whatsapp={wa}
+                  subject={`el proyecto ${project.title}`}
+                  title="¿Te interesa este proyecto?"
+                />
+              </div>
+            )}
           </div>
         </aside>
       </div>

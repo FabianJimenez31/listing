@@ -356,6 +356,12 @@
 .lead-form input:focus, .lead-form textarea:focus { border-color: var(--blue); }
 .lead-form .consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
 .lead-ok { background: #DCFCE7; color: #15803d; border-radius: 12px; padding: 18px; text-align: center; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.pdp-inline-form { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.thankyou-card { max-width: 680px; margin: 64px auto; padding: 48px 32px; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.thankyou-icon { width: 64px; height: 64px; display: grid; place-items: center; margin: 0 auto 20px; border-radius: 50%; background: #DCFCE7; color: #15803d; }
+.thankyou-card h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 800; color: var(--ink); letter-spacing: -.02em; margin-bottom: 12px; }
+.thankyou-card p { color: var(--muted); line-height: 1.65; max-width: 480px; margin: 0 auto; }
+.thankyou-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 /* ── Image carousel (shared: property & project detail) ───────── */
 .pdp-hero { position: relative; margin-bottom: 24px; }
@@ -470,6 +476,7 @@
   .app-feats { grid-template-columns: 1fr; }
   .mtg-grid { grid-template-columns: 1fr; }
   .mtg-form { padding: 20px; }
+  .thankyou-card { margin: 40px auto; padding: 32px 20px; }
   .section { padding: 56px 0; }
   .foot-grid { grid-template-columns: 1fr; }
 }

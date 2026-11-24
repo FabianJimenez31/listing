@@ -5,6 +5,7 @@ import { getAgency } from '../api/agencies'
 import { searchProperties } from '../api/properties'
 import PropertyCard from '../components/property/PropertyCard'
 import Spinner from '../components/ui/Spinner'
+import WhatsappContactForm from '../components/contact/WhatsappContactForm'
 
 export default function AgencyDetailPage() {
   const { slug } = useParams()
@@ -36,6 +37,8 @@ export default function AgencyDetailPage() {
     )
   }
 
+  const wa = (agency.whatsapp || '').replace(/[^0-9]/g, '')
+
   return (
     <div className="page-wrap">
       <Helmet><title>{`${agency.name} | Proppia`}</title></Helmet>
@@ -50,11 +53,18 @@ export default function AgencyDetailPage() {
           <div className="meta">{agency.property_count} propiedades publicadas</div>
           {agency.description && <div className="meta" style={{ marginTop: 6 }}>{agency.description}</div>}
           <div style={{ display: 'flex', gap: 10, marginTop: 12 }}>
-            {agency.whatsapp && (
-              <a className="btn btn-blue" href={`https://wa.me/${agency.whatsapp.replace(/[^0-9]/g, '')}`} target="_blank" rel="noreferrer">WhatsApp</a>
-            )}
+            {wa && <a className="btn btn-blue" href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer">WhatsApp</a>}
             {agency.phone && <a className="btn btn-outline" href={`tel:${agency.phone}`}>Llamar</a>}
           </div>
+          {wa && (
+            <div className="pdp-inline-form">
+              <WhatsappContactForm
+                whatsapp={wa}
+                subject={`la inmobiliaria ${agency.name}`}
+                title="¿Quieres contactar con esta inmobiliaria?"
+              />
+            </div>
+          )}
         </div>
       </div>
 
