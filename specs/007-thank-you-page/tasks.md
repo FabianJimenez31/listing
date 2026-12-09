@@ -36,6 +36,13 @@ Use this document as a living checklist of technical items to implement. Mark it
   - [x] Verificar compilación con `npm run build` y lint de archivos nuevos
   - [x] Documentar que el despliegue requiere `docker compose build frontend && docker compose up -d frontend`
 
+- [x] **Phase 6: Meta Pixel (campañas Meta Ads)**
+  - [x] `index.html`: snippet Meta Pixel `1303563088638873` (init en `<head>`, `<noscript>` en `<body>`), sin `PageView` inline
+  - [x] `analytics.js`: `trackMetaPixel()` tolerante a bloqueadores; `trackPageView` envía también `PageView` a Meta en cada ruta
+  - [x] `ThankYouPage.jsx`: evento estándar `Lead` al montar `/gracias`
+  - [x] `.dockerignore`: excluir `node_modules`/`dist`/`.env`/`temp` del build context (incidente 2026-12-09: el `node_modules` local infectado se copiaba a la imagen)
+  - [x] Desplegado y verificado en https://proppia.com.co (HTML con el ID, bundle con `PageView` y `Lead`)
+
 ## Progress Tracking
 
 Los cambios GTM ya presentes en el working tree (`index.html`, `RouteAnalytics.jsx`, `analytics.js`) se conservan y no se modifican.
