@@ -27,6 +27,17 @@ export function trackPageView(pathname, search = '') {
     page_location: window.location.href,
     page_title: document.title,
   })
+  trackMetaPixel('PageView')
+}
+
+/**
+ * Meta Pixel bridge. `fbq` is defined by the snippet in index.html; guarded so
+ * ad blockers (which stub or drop it) never break the app.
+ */
+export function trackMetaPixel(event, params) {
+  if (typeof window.fbq !== 'function') return
+  if (params) window.fbq('track', event, params)
+  else window.fbq('track', event)
 }
 
 /**

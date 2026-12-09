@@ -1,10 +1,15 @@
+import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { IconCheck, IconWhatsapp } from '../components/ui/icons'
+import { trackMetaPixel } from '../lib/analytics'
 
 export default function ThankYouPage() {
   const location = useLocation()
   const whatsappLink = location.state?.whatsappLink
+
+  // Conversión para campañas de Meta: /gracias solo se alcanza tras enviar un lead.
+  useEffect(() => { trackMetaPixel('Lead') }, [])
 
   return (
     <div className="page-wrap">
